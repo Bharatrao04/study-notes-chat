@@ -1,0 +1,9 @@
+# secret keys
+.env
+
+# virtual environment
+.venv/
+
+# Python temporary files
+__pycache__/
+*.pyc
