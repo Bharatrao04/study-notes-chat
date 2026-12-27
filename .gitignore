@@ -7,3 +7,7 @@
 # Python temporary files
 __pycache__/
 *.pyc
+
+# test documents
+*.pdf
+*.docx
