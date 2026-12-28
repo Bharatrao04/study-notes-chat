@@ -45,6 +45,18 @@ def search_chunks(document, question_vector, limit=3):
     return [{"page": page, "text": content} for page, content in rows]
 
 
+
+def get_chunks(document):
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT page, content FROM chunks WHERE document = %s",
+            (document,),
+        ).fetchall()
+
+    return [{"page": page, "text": content} for page, content in rows]
+
+
+
 if __name__ == "__main__":
     create_tables()
     print("Table is ready")
