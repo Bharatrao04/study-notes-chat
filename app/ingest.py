@@ -8,6 +8,8 @@ from app.pdf_reader import read_pdf
 
 def ingest(path, name=None):
     chunks = make_chunks(read_pdf(path))
+    if not chunks:
+        raise ValueError("No text found. Is this a scanned PDF?")
     texts = [chunk["text"] for chunk in chunks]
     vectors = []
 
