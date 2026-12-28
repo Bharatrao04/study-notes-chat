@@ -32,6 +32,19 @@ def save_chunks(document, chunks, vectors):
             )
 
 
+def search_chunks(document, question_vector, limit=3):
+    with get_connection() as conn:
+        rows = conn.execute(
+            "SELECT page, content FROM chunks "
+            "WHERE document = %s "
+            "ORDER BY embedding <=> %s::vector "
+            "LIMIT %s",
+            (document, str(question_vector), limit),
+        ).fetchall()
+
+    return [{"page": page, "text": content} for page, content in rows]
+
+
 if __name__ == "__main__":
     create_tables()
     print("Table is ready")
