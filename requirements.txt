@@ -3,3 +3,6 @@ langchain-text-splitters
 python-dotenv
 google-genai
 psycopg[binary]
+fastapi
+uvicorn
+python-multipart
