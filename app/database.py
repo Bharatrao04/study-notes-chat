@@ -21,6 +21,17 @@ def create_tables():
         """)
 
 
+def save_chunks(document, chunks, vectors):
+    with get_connection() as conn:
+        conn.execute("DELETE FROM chunks WHERE document = %s", (document,))
+        for chunk, vector in zip(chunks, vectors):
+            conn.execute(
+                "INSERT INTO chunks (document, page, content, embedding) "
+                "VALUES (%s, %s, %s, %s::vector)",
+                (document, chunk["page"], chunk["text"], str(vector)),
+            )
+
+
 if __name__ == "__main__":
     create_tables()
     print("Table is ready")
