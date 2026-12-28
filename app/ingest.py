@@ -6,7 +6,7 @@ from app.embeddings import embed_texts
 from app.pdf_reader import read_pdf
 
 
-def ingest(path):
+def ingest(path, name=None):
     chunks = make_chunks(read_pdf(path))
     texts = [chunk["text"] for chunk in chunks]
     vectors = []
@@ -14,7 +14,7 @@ def ingest(path):
     for start in range(0, len(texts), 100):
         vectors.extend(embed_texts(texts[start:start + 100]))
 
-    save_chunks(path, chunks, vectors)
+    save_chunks(name or path, chunks, vectors)
     return len(chunks)
 
 
