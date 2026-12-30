@@ -1,12 +1,7 @@
 import sys
 
-from google import genai
-
-from app.config import GEMINI_API_KEY
+from app.llm import generate
 from app.search import search
-
-client = genai.Client(api_key=GEMINI_API_KEY)
-MODEL = "gemini-3.5-flash-lite"
 
 
 def answer_question(document, question):
@@ -25,8 +20,7 @@ Notes:
 Question: {question}
 """
 
-    response = client.models.generate_content(model=MODEL, contents=prompt)
-    return response.text
+    return generate(prompt)
 
 
 if __name__ == "__main__":

@@ -2,14 +2,10 @@ import json
 import random
 import sys
 
-from google import genai
 from google.genai import types
 
-from app.config import GEMINI_API_KEY
 from app.database import get_chunks
-
-client = genai.Client(api_key=GEMINI_API_KEY)
-MODEL = "gemini-3.5-flash-lite"
+from app.llm import generate
 
 
 def make_quiz(document, count=3):
@@ -25,12 +21,8 @@ Notes:
 {notes}
 """
 
-    response = client.models.generate_content(
-        model=MODEL,
-        contents=prompt,
-        config=types.GenerateContentConfig(response_mime_type="application/json"),
-    )
-    return json.loads(response.text)
+    config = types.GenerateContentConfig(response_mime_type="application/json")
+    return json.loads(generate(prompt, config))
 
 
 if __name__ == "__main__":
