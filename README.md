@@ -29,3 +29,6 @@ PostgreSQL with pgvector (Neon)
 - Scanned PDFs are not supported
 - AI answers can be wrong, so check the page
 - No user login yet
+
+
+**Live demo:** https://study-notes-chat-j2omn4tfsowz5nxaem487y.streamlit.app/
